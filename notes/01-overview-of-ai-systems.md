@@ -5,9 +5,11 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the first week of the course. We define machine learning (ML), list the conditions under which it is the right tool, survey consumer and enterprise use cases, and then compare ML in research with ML in production. We close by arguing that an ML product is a system of many parts, of which the model is a small one. Read Chapter 1 of Chip Huyen's *Designing Machine Learning Systems* (O'Reilly, 2022) alongside these notes, and skim the opening pages of Chapter 2.
+
+The notebook [`01-when-to-use-ml.ipynb`](../notebooks/01-when-to-use-ml.ipynb) goes with this lecture. It compares a hand-written rule with a learned model, draws learning curves, and shows what each does when the pattern changes.
 
 ## 1 Course Goals
 
@@ -21,7 +23,7 @@ Many practical questions have the same honest answer: *it depends*. Which model 
 
 Two definitions are widely quoted. The first is usually attributed to Arthur Samuel (1959): ML is the field of study that gives computers the ability to learn without being explicitly programmed. (The exact sentence does not appear in Samuel's 1959 checkers paper, but it summarizes his work well.) The second is from Tom Mitchell's textbook *Machine Learning* (1997):
 
-> A computer program learns from experience $E$ with respect to some task $T$ and performance measure $P$ if its performance on $T$, as measured by $P$, improves with experience $E$.
+> A computer program is said to learn from experience $E$ with respect to some class of tasks $T$ and performance measure $P$, if its performance at tasks in $T$, as measured by $P$, improves with experience $E$.
 
 The book was published in 1997 (the original classroom slide said 1998; the deck here is corrected).
 
@@ -107,7 +109,7 @@ Enterprise applications usually have **stricter** accuracy requirements, because
 - **Fraud and anomaly detection.** Learn from past fraud to flag new transactions; flag unusual behavior in logistics, network traffic or malware.
 - **Price optimization.** Choose a price that maximizes margin, revenue or growth, in markets with many transactions and fluctuating demand (ads, flights, hotels, ride-sharing).
 - **Demand forecasting.** Predict demand to set budgets, stock and staffing, so a grocery store neither runs out nor lets food spoil.
-- **Customer acquisition.** Acquiring customers is expensive. The deck quotes figures that Huyen reports as of 2019: about 86.61 US dollars on average for an app to acquire a user who makes an in-app purchase, and an estimated 158 US dollars per rider for Lyft. Treat these as illustrative of the order of magnitude, not as current values. ML can lower acquisition cost by finding likely customers, targeting ads and timing discounts.
+- **Customer acquisition.** Acquiring customers is expensive. The deck quotes figures that Huyen reports as of 2019: about 86.61 US dollars on average for an app to acquire a user who makes an in-app purchase, and an estimated 158 US dollars per rider for Lyft (an outside analyst's 2019 estimate, not a figure Lyft reported). Treat these as illustrative of the order of magnitude, not as current values. ML can lower acquisition cost by finding likely customers, targeting ads and timing discounts.
 - **Churn prediction.** Predict which customers are about to leave so you can act first. A widely cited estimate is that acquiring a new customer costs 5 to 25 times as much as keeping an existing one. The same idea applies to employee attrition.
 - **Support ticket routing** and **brand monitoring** (sentiment analysis of mentions, explicit or implicit, such as "the search giant").
 - **Healthcare.** Models can help detect skin cancer or diabetes. Because accuracy and privacy requirements are strict, they usually assist clinicians through a provider.

@@ -5,7 +5,7 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the third week. The first half finishes the data engineering material: how databases process transactions and analytics, how data moves between processes, and the difference between batch and stream processing. The second half turns to training data: how to sample it, how to get labels for it, how to handle classes of very different sizes, and how to create more of it. Read the second half of Chapter 3 and all of Chapter 4 of Huyen's *Designing Machine Learning Systems* alongside these notes.
 
@@ -81,7 +81,7 @@ Weighted *sampling* differs from *sample weights*, which keep the data but make 
 
 ### 5.3 Reservoir sampling
 
-For a stream too large to store, of unknown length, **reservoir sampling** (Vitter 1985, Algorithm R) keeps $k$ items so that at every moment each item seen so far is equally likely to be kept:
+For a stream too large to store, of unknown length, **reservoir sampling** (Algorithm R, which Vitter 1985 describes and credits to Alan Waterman) keeps $k$ items so that at every moment each item seen so far is equally likely to be kept:
 
 1. Put the first $k$ items in the reservoir.
 2. When item $n$ arrives ($n > k$), draw a random integer $i$ uniformly from $1$ to $n$.
@@ -170,7 +170,7 @@ The deck covers four methods for working with few labels.
 
 **Weak supervision** labels data with domain heuristics called **labeling functions**. For triaging nurses' notes, these could be a keyword ("pneumonia" means high priority), a regular expression ("difficulty breathing" or "chest pain"), a lookup in a list of dangerous diseases, or another model's output (an existing system says EMERGENT).
 
-Labeling functions are noisy, conflict and may not cover all the data. Tools such as Snorkel combine them by estimating each function's accuracy. Programmatic labels are cheap, private and adaptable: rewrite a function and relabel everything. In the deck's case study, labels written as functions by one radiologist in about eight hours trained a model about as good as one trained on almost a year of hand labels (Dunnmon et al. 2020).
+Labeling functions are noisy, conflict and may not cover all the data. Tools such as Snorkel combine them by estimating each function's accuracy. Programmatic labels are cheap, private and adaptable: rewrite a function and relabel everything. In the deck's case study, labeling functions written in a few hours of clinician time (Huyen reports about eight hours from one radiologist) trained models that came within a few points of ROC-AUC of models trained on physician-years of hand labels, and beat models trained on physician-months of them (Dunnmon et al. 2020, [arXiv:1903.11101](https://arxiv.org/abs/1903.11101)).
 
 **Semi-supervision** needs an initial labeled set. In **self-training**, train on it, predict on unlabeled data, add the most confident predictions as labels, and repeat. The deck's SimCLR example (Chen et al. 2020) is related: **contrastive learning** pulls together two augmented views of the same image and pushes apart views of different images, learning representations without labels, so that few labels are needed afterwards.
 

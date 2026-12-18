@@ -8,7 +8,8 @@
 
 ![Lectures](https://img.shields.io/badge/Lectures-10-1f6feb?style=for-the-badge)
 ![Slides](https://img.shields.io/badge/Slides-730%2B-8250df?style=for-the-badge)
-![Notebooks](https://img.shields.io/badge/Notebooks-5-e8590c?style=for-the-badge)
+![Notebooks](https://img.shields.io/badge/Notebooks-10-e8590c?style=for-the-badge)
+![Case studies](https://img.shields.io/badge/Case_studies-4-7048e8?style=for-the-badge)
 ![Pace](https://img.shields.io/badge/Pace-Self--study-0a7f5a?style=for-the-badge)
 ![Level](https://img.shields.io/badge/Level-Graduate-f9ab00?style=for-the-badge)
 
@@ -30,6 +31,7 @@
 - [Lectures](#-lectures)
 - [Lectures in depth](#-lectures-in-depth)
 - [Notebooks](#-notebooks)
+- [Case studies](#-case-studies)
 - [Check yourself](#-check-yourself)
 - [Corrections and updates](#-corrections-and-updates)
 - [Ethics & responsible AI](#-ethics--responsible-ai)
@@ -72,11 +74,11 @@ Work through the lectures in order. They follow the life of a system, from frami
 
 1. **Read the slides.** Open the deck from the [lecture table](#-lectures). Lecture 8 has no slides; its notes follow the textbook chapter instead.
 2. **Read the notes.** Every lecture has written notes in Markdown that work through the reasoning, the formulas and worked examples behind the slides. The notes are new drafts and have not yet been reviewed by the instructor. Then read the textbook chapter listed in the table.
-3. **Run the notebook.** Lectures 3 to 7 each have a [notebook](#-notebooks). Each opens in Google Colab with one click and runs in under a minute on the free CPU runtime. They generate their own data and end with things to try.
+3. **Run the notebook.** Every lecture has a [notebook](#-notebooks). Each opens in Google Colab with one click and runs in under a minute on the free CPU runtime. They generate their own data and end with things to try.
 4. **Check yourself.** Answer the [questions for that lecture](#-check-yourself), then compare with the model answers.
 5. **Read one paper.** Pick one from the papers listed by lecture under [Textbooks & references](#-textbooks--references).
 
-Plan on **about 4 hours per lecture**, roughly 40 hours for the course.
+Plan on **about 4 hours per lecture**, roughly 42 hours for the course.
 
 > [!NOTE]
 > **About the textbook.** The course follows Chip Huyen's *Designing Machine Learning Systems* (O'Reilly, 2022) closely, one chapter per lecture. It is a paid book. Many university libraries offer it through O'Reilly Online Learning, so check yours first. The author's [companion repository](https://github.com/chiphuyen/dmls-book) has free chapter summaries and resources. If you can't get the book, the slides and notes cover the core ideas.
@@ -88,6 +90,7 @@ AI-Systems-Design-Lectures/
 ├── README.md                ← you are here: syllabus and study guide
 ├── LICENSE.md
 ├── requirements.txt         ← packages for running the notebooks locally
+├── case-studies/            ← four end-to-end system design case studies
 ├── slides/                  ← lecture decks as PDFs (no deck for Lecture 8)
 │   ├── 01-overview-of-ai-systems.pdf
 │   ├── …
@@ -96,10 +99,10 @@ AI-Systems-Design-Lectures/
 │   ├── 01-overview-of-ai-systems.md
 │   ├── …
 │   └── 10-ethics-and-responsible-ai.md
-└── notebooks/               ← hands-on notebooks for Lectures 3 to 7
-    ├── 03-sampling-and-class-imbalance.ipynb
+└── notebooks/               ← one hands-on notebook per lecture
+    ├── 01-when-to-use-ml.ipynb
     ├── …
-    └── 07-detecting-distribution-shift.ipynb
+    └── 10-fairness-metrics.ipynb
 ```
 
 ---
@@ -133,16 +136,16 @@ Three ideas run through every lecture:
 
 | # | Lecture | Textbook | Slides | Notes | Notebook | Time |
 |:-:|:--|:-:|:-:|:-:|:-:|:-:|
-| 1 | Overview of AI systems | Ch. 1 | [PDF](slides/01-overview-of-ai-systems.pdf) | [Draft](notes/01-overview-of-ai-systems.md) | — | ~3.5 h |
-| 2 | Objectives, framing and data | Ch. 2–3 | [PDF](slides/02-objectives-framing-and-data.pdf) | [Draft](notes/02-objectives-framing-and-data.md) | — | ~4 h |
+| 1 | Overview of AI systems | Ch. 1 | [PDF](slides/01-overview-of-ai-systems.pdf) | [Draft](notes/01-overview-of-ai-systems.md) | [Open](notebooks/01-when-to-use-ml.ipynb) | ~4 h |
+| 2 | Objectives, framing and data | Ch. 2–3 | [PDF](slides/02-objectives-framing-and-data.pdf) | [Draft](notes/02-objectives-framing-and-data.md) | [Open](notebooks/02-objectives-and-framing.ipynb) | ~4.5 h |
 | 3 | Data engineering and training data | Ch. 3–4 | [PDF](slides/03-data-engineering-and-training-data.pdf) | [Draft](notes/03-data-engineering-and-training-data.md) | [Open](notebooks/03-sampling-and-class-imbalance.ipynb) | ~4.5 h |
 | 4 | Feature engineering | Ch. 5 | [PDF](slides/04-feature-engineering.pdf) | [Draft](notes/04-feature-engineering.md) | [Open](notebooks/04-data-leakage.ipynb) | ~4.5 h |
 | 5 | Model development and offline evaluation | Ch. 6 | [PDF](slides/05-model-development-and-evaluation.pdf) | [Draft](notes/05-model-development-and-evaluation.md) | [Open](notebooks/05-baselines-calibration-and-slices.ipynb) | ~4.5 h |
 | 6 | Deployment and prediction service | Ch. 7 | [PDF](slides/06-deployment-and-prediction-service.pdf) | [Draft](notes/06-deployment-and-prediction-service.md) | [Open](notebooks/06-model-compression.ipynb) | ~4 h |
 | 7 | Distribution shifts and monitoring | Ch. 8 | [PDF](slides/07-distribution-shifts-and-monitoring.pdf) | [Draft](notes/07-distribution-shifts-and-monitoring.md) | [Open](notebooks/07-detecting-distribution-shift.ipynb) | ~4.5 h |
-| 8 | Continual learning and testing in production | Ch. 9 | — | [Draft](notes/08-continual-learning-and-testing-in-production.md) | — | ~3 h |
-| 9 | Infrastructure and tooling for MLOps | Ch. 10 | [PDF](slides/09-infrastructure-and-mlops.pdf) | [Draft](notes/09-infrastructure-and-mlops.md) | — | ~3.5 h |
-| 10 | Ethics at scale: reliable AI, ethics and regulation | Ch. 11 | [PDF](slides/10-ethics-and-responsible-ai.pdf) | [Draft](notes/10-ethics-and-responsible-ai.md) | — | ~4 h |
+| 8 | Continual learning and testing in production | Ch. 9 | — | [Draft](notes/08-continual-learning-and-testing-in-production.md) | [Open](notebooks/08-testing-in-production.ipynb) | ~3.5 h |
+| 9 | Infrastructure and tooling for MLOps | Ch. 10 | [PDF](slides/09-infrastructure-and-mlops.pdf) | [Draft](notes/09-infrastructure-and-mlops.md) | [Open](notebooks/09-pipelines-and-infrastructure.ipynb) | ~4 h |
+| 10 | Ethics at scale: reliable AI, ethics and regulation | Ch. 11 | [PDF](slides/10-ethics-and-responsible-ai.pdf) | [Draft](notes/10-ethics-and-responsible-ai.md) | [Open](notebooks/10-fairness-metrics.ipynb) | ~4.5 h |
 
 Textbook chapters are from Huyen, *Designing Machine Learning Systems*. Times cover the slides, the notes, the notebook and the check-yourself questions, but not the textbook chapter or a paper.
 
@@ -268,13 +271,31 @@ Each notebook runs from top to bottom in under a minute on a laptop or the free 
 
 | Lecture | Notebook | What it does | Run |
 |:-:|:--|:--|:-:|
+| 1 | [When to use ML](notebooks/01-when-to-use-ml.ipynb) | Pits a hand-written fraud rule against a gradient-boosted model, draws learning curves to show when ML pays off, and simulates a change in fraud tactics | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/01-when-to-use-ml.ipynb) |
+| 2 | [Objectives and framing](notebooks/02-objectives-and-framing.ipynb) | Compares regression and classification framings, multiclass vs. pair scoring when a new app appears, decoupled objectives with a weight sweep, and an offline metric that disagrees with the business metric | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/02-objectives-and-framing.ipynb) |
 | 3 | [Sampling and class imbalance](notebooks/03-sampling-and-class-imbalance.ipynb) | Verifies reservoir sampling empirically, shows how the proposal distribution affects importance sampling, and compares cross-entropy, weighted and focal loss on imbalanced data | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/03-sampling-and-class-imbalance.ipynb) |
 | 4 | [Data leakage](notebooks/04-data-leakage.ipynb) | Measures how much scaling before splitting, random splits of time-correlated data, and duplicates across splits inflate offline scores, then fixes each | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/04-data-leakage.ipynb) |
 | 5 | [Baselines, calibration and slices](notebooks/05-baselines-calibration-and-slices.ipynb) | Compares a model with trivial baselines, draws reliability diagrams before and after calibration, and builds a Simpson's-paradox example | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/05-baselines-calibration-and-slices.ipynb) |
 | 6 | [Model compression](notebooks/06-model-compression.ipynb) | Quantizes, prunes and factorizes a small neural network and plots size against accuracy | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/06-model-compression.ipynb) |
 | 7 | [Detecting distribution shift](notebooks/07-detecting-distribution-shift.ipynb) | Simulates covariate shift, label shift and concept drift, detects them with KS tests, and shows why naive alerting raises false alarms | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/07-detecting-distribution-shift.ipynb) |
+| 8 | [Testing in production](notebooks/08-testing-in-production.ipynb) | Sizes an A/B test, shows interleaving needing about 12× fewer users in a simulation, compares fixed splits with epsilon-greedy, UCB and Thompson sampling by regret, and runs a data-freshness experiment | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/08-testing-in-production.ipynb) |
+| 9 | [Pipelines and infrastructure](notebooks/09-pipelines-and-infrastructure.ipynb) | Builds a DAG runner with critical path, caching and retries, compares on-demand and spot instances with checkpointing (Young's formula), and models batch size against GPU utilization | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/09-pipelines-and-infrastructure.ipynb) |
+| 10 | [Fairness metrics](notebooks/10-fairness-metrics.ipynb) | Shows a proxy feature defeating fairness through unawareness, computes demographic parity and equalized-odds gaps, demonstrates the calibration trade-off, and tests per-group thresholds and counterfactual flips | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vijaygwu/AI-Systems-Design-Lectures/blob/main/notebooks/10-fairness-metrics.ipynb) |
 
 To run them locally instead: `pip install -r requirements.txt` (Python 3.12 or later), then `jupyter lab`.
+
+---
+
+## 🧪 Case studies
+
+Four fictional but realistic systems, each followed from "does this need ML?" to monitoring in production. Read the scenario, sketch your own design, then compare. Each ends with design questions and model answers. Plan on about an hour each. See the [case studies guide](case-studies/README.md) for how to use them.
+
+| Case | Core challenge | Lectures it draws on most |
+|:--|:--|:--|
+| [1 · Real-time card fraud detection](case-studies/01-real-time-fraud-detection.md) | Extreme class imbalance, labels that arrive weeks late, attackers who adapt, a 100 ms latency budget, and thresholds set by cost | 2, 3, 4, 5, 6, 7, 8 |
+| [2 · Ranking a home feed](case-studies/02-feed-ranking-and-recommendations.md) | Framing with decoupled objectives, degenerate feedback loops and position bias, online evaluation with A/B tests, interleaving and bandits, and freshness | 1, 2, 3, 7, 8 |
+| [3 · Demand forecasting for a grocery chain](case-studies/03-demand-forecasting.md) | Time-series features without leakage, time-based backtests, nightly batch prediction, seasonality and shift, retraining cadence and pipeline orchestration | 2, 4, 5, 6, 7, 8, 9 |
+| [4 · Content moderation with LLMs and classifiers](case-studies/04-llm-content-moderation.md) | LLM vs fine-tuned classifier on cost and latency, human-in-the-loop labeling, evaluation by slice, fairness across languages and dialects, and EU transparency rules | 3, 5, 6, 7, 10 |
 
 ---
 
@@ -364,9 +385,9 @@ Questions marked 💬 are for discussion and have no single right answer. A good
 
 1. **Points to cover:** Data lineage records the origin of each sample and label: source, annotator, guideline version, date. With it you can evaluate the model with and without the new batch, compare the vendor's labels with your existing ones on overlapping items (label multiplicity), check whether the batch's distribution differs (different region, time or definition of fraud), and roll back if needed. Without it, the new data is mixed in and the failure is hard to trace. Record source, annotator or labeling method, timestamps, guideline version and any transformations.
 2. **Points to cover:** Always predicting "normal" would score 99.9%, so accuracy says almost nothing. Ask for the confusion matrix with cancer as the positive class, and report recall (missed cancers are the costly error), precision, $F_1$, and a precision-recall curve, which shows rare-class performance better than ROC under heavy imbalance. Ask how the test set was sampled, and that it was not resampled. Consider cost-sensitive thresholds.
-3. **Points to cover:** Hand labeling is slow, costly and raises privacy concerns; one clinician cannot label a million notes. Weak supervision lets the clinician encode knowledge as labeling functions (keywords, regular expressions, lists of dangerous conditions, outputs of existing systems), combined with a tool such as Snorkel; the radiology case study matched about a year of hand labels with eight hours of labeling functions. Semi-supervision (self-training) needs a small seed set. Transfer learning starts from a pretrained clinical language model. Active learning focuses the clinician's limited time on the most uncertain notes. A good plan combines them.
+3. **Points to cover:** Hand labeling is slow, costly and raises privacy concerns; one clinician cannot label a million notes. Weak supervision lets the clinician encode knowledge as labeling functions (keywords, regular expressions, lists of dangerous conditions, outputs of existing systems), combined with a tool such as Snorkel; in the radiology study, labeling functions written in a few hours of clinician time came within a few points of ROC-AUC of models trained on physician-years of hand labels. Semi-supervision (self-training) needs a small seed set. Transfer learning starts from a pretrained clinical language model. Active learning focuses the clinician's limited time on the most uncertain notes. A good plan combines them.
 4. **Points to cover:** The average rating changes slowly, so compute it in a cheap daily batch job (a static feature). The five-minute request count changes by the minute and matters for pricing and dispatch, so compute it by stream processing as events arrive (a dynamic feature), updating a running count rather than recomputing. Many models need both joined, and stream engines can also do the batch work (batch is a bounded stream).
-5. After item 5, the new item enters with probability $4/5$; each original survives with probability $1 - (4/5)(1/4) = 4/5$. So every one of the 5 items has probability $4/5$. After item 6, the new item enters with probability $4/6$; each item already there survives with probability $1 - (4/6)(1/4) = 5/6$, so it remains with probability $(4/5)(5/6) = 4/6$. In general, by induction, after $n$ items each is kept with probability $k/n$. The slide's 1/5 is the chance an original is *removed* at step 5, and 2/6 is the chance the new item does *not* enter at step 6; neither is the chance of staying.
+5. After item 5, the new item enters with probability $4/5$; each original survives with probability $1 - (4/5)(1/4) = 4/5$. So every one of the 5 items has probability $4/5$. After item 6, the new item enters with probability $4/6$; each item already there survives with probability $1 - (4/6)(1/4) = 5/6$, so it remains with probability $(4/5)(5/6) = 4/6$. In general, by induction, after $n$ items each is kept with probability $k/n$. The original classroom slide's 1/5 is the chance an original is *removed* at step 5, and 2/6 is the chance the new item does *not* enter at step 6; neither is the chance of staying.
 6. Accuracy $= (80 + 9{,}780)/10{,}000 = 98.6\%$. Precision $= 80/200 = 0.40$. Recall $= 80/100 = 0.80$. $F_1 = 2(0.40)(0.80)/1.20 \approx 0.53$. FPR $= 120/9{,}900 \approx 0.012$. The always-negative model has higher accuracy (99%) but recall 0 and undefined precision. The low FPR hides that 60% of alarms are false, which is why precision-recall is preferred here.
 7. Easy: $CE = -\ln 0.9 \approx 0.105$, $FL = 0.01 \times 0.105 \approx 0.00105$, 100 times smaller. Hard: $CE = -\ln 0.1 \approx 2.303$, $FL = 0.81 \times 2.303 \approx 1.865$, only 19% smaller. The hard-to-easy ratio rises from about 22 to about 1,770, so training focuses on hard examples. With $\gamma = 0$ (and $\alpha_t = 1$), focal loss equals cross-entropy.
 
@@ -535,7 +556,7 @@ Questions marked 💬 are for discussion and have no single right answer. A good
 2. 💬 A 15-person startup and a large bank are each deciding whether to build or buy a feature store. Using the three factors from the lecture, how might their answers differ?
 3. Name the three jobs a feature store can do, and explain which one prevents train–serving skew.
 4. 💬 Why does Huyen argue most companies underinvest in the development environment? What would you standardize first, and why might a cloud dev environment help?
-5. What does `#SBATCH --time=11:00:00` mean in a SLURM script? The slide's comment says something different; what is the correction?
+5. What does `#SBATCH --time=11:00:00` mean in a SLURM script? The original classroom slide got this wrong; what is the correct meaning?
 6. List three bugs in the slide's Metaflow `RecSysFlow` example and how to fix them.
 7. A GPU has a peak of $3 \times 10^{14}$ FLOPS. A job needs $9 \times 10^{17}$ floating-point operations and takes 2 hours. What utilization did it achieve? An AWS instance has 96 vCPUs; about how many physical cores is that on a typical instance type?
 
@@ -548,7 +569,7 @@ Questions marked 💬 are for discussion and have no single right answer. A good
 2. **Points to cover:** company stage: the startup needs speed and has few engineers, so it should buy or adopt an open-source or managed option (Feast, a cloud feature store); the bank has scale, so vendor fees add up and in-house teams are an option. Competitive advantage: build what sets you apart; for most companies, including many banks, a feature store is not a differentiator. Tool maturity: if the market lacks streaming or compliance features the bank needs, it may build. The bank's security, privacy and regulatory requirements may limit which vendors it can use. Both should count maintenance and opportunity costs, not just upfront cost, and revisit the decision later.
 3. Feature management (a catalog for finding and sharing features), feature computation (compute once, reuse across models), and feature consistency (one definition used for batch training and streaming or online serving). Consistency prevents train–serving skew, because the same logic produces the feature in both places.
 4. **Points to cover:** companies invest in scalable production systems, but code reaches production through an ad hoc path, and the dev environment affects every engineer every day. Standardize package versions (a pinned `requirements.txt` or lock file) and the Python version first, since mismatches cause machine-specific bugs. A cloud dev environment gives everyone the same machine and tools, simplifies IT support, improves security (instant access revocation, no data on laptops), and brings dev closer to prod. Engineers can still use their own IDE over SSH. Manage cost with auto-shutdown.
-5. `--time` sets the job's maximum run time (wall-clock limit): here 11 hours, after which SLURM stops the job. The slide's comment calls it "when to start the job," which is wrong; a start time is set with `--begin`.
+5. `--time` sets the job's maximum run time (wall-clock limit): here 11 hours, after which SLURM stops the job. The original classroom slide called it "when to start the job," which is wrong; a start time is set with `--begin`.
 6. Any three of: the `end` step lacks the `@step` decorator, so Metaflow will not treat it as a step; the `ensemble` step builds a generator `for input in inputs` but ignores `input` and reads `inputs.fitA` and `inputs.fitB` directly (fix: loop over `inputs` and average the predictions); a generator cannot be stored as an artifact (fix: compute a concrete value); `self.data` is not automatically available in a join step (fix: `self.merge_artifacts(inputs, exclude=["model"])`); `numpy` version `0.9.8` does not exist (fix: pin a real version, such as 1.21.5).
 7. Achieved FLOPS $= 9 \times 10^{17} / 7{,}200 \text{ s} = 1.25 \times 10^{14}$. Utilization $= 1.25 \times 10^{14} / 3 \times 10^{14} \approx 42\%$. An AWS vCPU is roughly one hyperthread, half a physical core on most instance types, so 96 vCPUs is about 48 physical cores.
 
@@ -597,8 +618,9 @@ The slides in this repository were corrected from the versions used in class:
 - **Lecture 3:** the reservoir sampling slide gave the wrong chance of an earlier sample staying in the reservoir (it said 1/5 and 2/6). Every sample seen so far has the same chance, k/n, of being in the reservoir: 4/5 after the 5th sample and 4/6 after the 6th. The ACID slide's definition of isolation is reworded.
 - **Lecture 4:** the agenda slide was a copy of Lecture 3's. The positional-embedding slide said RNNs lose word order; it is transformers that need positions added, because they process all words at once. BERT is described as fine-tuning well from little labeled data, rather than as few-shot learning.
 - **Lecture 5:** the gradient-checkpointing slide now separates OpenAI's package results (models more than 10× larger for about 20% more compute) from Chen et al.'s (48 GB to 7 GB for about 30% more time). auto-sklearn is a separate library, not part of scikit-learn.
+- **Notes fact-check (December 2026):** every checkable claim in the ten lecture notes (about 240 in all) was checked against primary or reputable sources, and about 30 were corrected or qualified. The claim-by-claim logs, with sources, are in [`docs/fact-check/`](docs/fact-check/). The notes are still awaiting the instructor's review.
 - **Lecture 9:** the SLURM example's comment said `--time` sets when the job starts. It sets the job's maximum run time.
-- **Lecture 10:** two update slides were added. The EU AI Act fines on the slide (€30 million or 6%) were from the 2021 proposal; the Act as adopted in 2024 sets up to €35 million or 7% for prohibited practices. The Blueprint for an AI Bill of Rights was a non-binding white paper and was withdrawn from the White House website in January 2025. Two smaller points are corrected in the notes only: Strava published its heatmap in November 2017 (the military-base exposure was reported in January 2018), and the adopted Act handles AI in vehicles through vehicle type-approval rules rather than listing autonomous vehicles directly as high-risk.
+- **Lecture 10:** two update slides were added. The EU AI Act fines on the slide (€30 million or 6%) were from the 2021 proposal; the Act as adopted in 2024 sets up to €35 million or 7% for prohibited practices. The Blueprint for an AI Bill of Rights was a non-binding white paper and was withdrawn from the White House website in January 2025. Both slides also cover later changes: Executive Order 14365 (December 2025) and the Digital Omnibus, Regulation (EU) 2026/1744, which moved the high-risk deadlines to December 2027 and August 2028. Two smaller points are corrected in the notes only: Strava published its heatmap in November 2017 (the military-base exposure was reported in January 2018), and the adopted Act handles AI in vehicles through vehicle type-approval rules rather than listing autonomous vehicles directly as high-risk.
 - **All lectures:** class logistics slides and a doctoral praxis section were removed.
 
 Other dated material, such as survey statistics from 2019 to 2022 and tool comparisons, is kept as the slides had it and is marked with its year in the notes. The notes also flag smaller issues that were not worth changing a slide for.
@@ -642,6 +664,9 @@ Responsible AI is not confined to Lecture 10. These are the places where it come
 | 3 | T.-Y. Lin et al., [Focal Loss for Dense Object Detection](https://arxiv.org/abs/1708.02002), ICCV 2017 |
 | 5 | T. Chen et al., [Training Deep Nets with Sublinear Memory Cost](https://arxiv.org/abs/1604.06174), 2016 |
 | 5 | S. Li et al., [PyTorch Distributed: Experiences on Accelerating Data Parallel Training](https://arxiv.org/abs/2006.15704), VLDB 2020 |
+| 10 | M. Hardt, E. Price and N. Srebro, [Equality of Opportunity in Supervised Learning](https://arxiv.org/abs/1610.02413), NeurIPS 2016 |
+| 10 | J. Kleinberg, S. Mullainathan and M. Raghavan, [Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/abs/1609.05807), ITCS 2017 |
+| 10 | A. Chouldechova, [Fair Prediction with Disparate Impact](https://arxiv.org/abs/1703.00056), Big Data 2017 |
 | 10 | M. Mitchell et al., [Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993), FAT* 2019 |
 | 10 | Y. Bai et al., [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073), 2022 |
 | 10 | A. Tamkin et al., [Evaluating and Mitigating Discrimination in Language Model Decisions](https://arxiv.org/abs/2312.03689), 2023 |

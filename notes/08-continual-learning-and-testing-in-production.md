@@ -5,9 +5,11 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the textbook chapter; this lecture has no slides. Not yet reviewed by the instructor.
+> Draft notes written from the textbook chapter; this lecture has no slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 This lecture has no slide deck. These notes follow Chapter 9 of Huyen, *Designing Machine Learning Systems*, "Continual Learning and Test in Production," and should be read alongside it. Week 7 showed how to detect that a model has fallen behind the world. This week covers what to do about it: how to update models often and cheaply, and how to check that an updated model is actually better before it serves everyone.
+
+The notebook [`08-testing-in-production.ipynb`](../notebooks/08-testing-in-production.ipynb) goes with this lecture. It sizes an A/B test, shows interleaving detecting the better ranker with far fewer users, compares bandit policies by regret, and measures how fast a model goes stale.
 
 ## 1 What Continual Learning Means
 
@@ -28,7 +30,7 @@ There are two ways to produce the next model.
 
 **Stateful retraining**, also called **fine-tuning** or **incremental learning**, starts from the last model and continues training on only the new data since the last update.
 
-*Worked example.* A team retrains daily on a 90-day window. Stateless, each run processes 90 days of data. Stateful, each run processes 1 day of new data, so about $90$ times less data per run. The savings are not always that large, because stateful runs may need more passes and you still need an occasional full retrain, but the order of magnitude is right. Huyen describes Grubhub moving from stateless to stateful daily training and cutting its training compute cost sharply while improving its purchase-through rate.
+*Worked example.* A team retrains daily on a 90-day window. Stateless, each run processes 90 days of data. Stateful, each run processes 1 day of new data, so about $90$ times less data per run. The savings are not always that large, because stateful runs may need more passes and you still need an occasional full retrain, but the order of magnitude is right. Huyen describes Grubhub moving from stateless to stateful daily training: Grubhub reported a 45× cut in training compute cost and a 20% rise in purchase-through rate, a purchase metric rather than revenue, which it credited to faster response to drift ([Egg, 2021](https://arxiv.org/abs/2107.07106)).
 
 Stateful training has other benefits. You may not need to keep old data as long, which helps with privacy rules. Convergence is faster, because the model starts close to a good solution.
 
@@ -36,11 +38,11 @@ Stateful training has a limit. It updates the model's **weights**, which Huyen c
 
 ## 3 Why Continual Learning
 
-**Rare and sudden events.** On Black Friday, buying patterns change within hours. A model updated once a week misses the whole event. Large Chinese e-commerce sites, which run similar festivals such as Singles' Day, were early adopters of continual learning for this reason.
+**Rare and sudden events.** On Black Friday, buying patterns change within hours. A model updated once a week misses the whole event. Huyen notes that continual learning is more common at Chinese tech companies. Alibaba, whose Singles' Day festival plays the same role as Black Friday, bought data Artisans, the company behind the stream processor Apache Flink, in January 2019.
 
 **Distribution shifts.** Week 7 showed that the world drifts. The faster the model updates, the less time it spends out of date.
 
-**Cold start.** A new user, or a returning user whose tastes changed, has little history. If the model only updates weekly, it must wait a week to adapt. A model that adapts within a session can respond to what the user is doing now. Huyen uses TikTok as the standard example: it adapts recommendations to a new user within minutes of use.
+**Cold start.** A new user, or a returning user whose tastes changed, has little history. If the model only updates weekly, it must wait a week to adapt. A model that adapts within a session can respond to what the user is doing now. Huyen uses TikTok as the standard example: its recommendations learn a new user's preferences quickly, within a session.
 
 The case is strongest when a model is out of date quickly and when stale predictions cost real money or users. It is weakest when the world changes slowly or labels arrive months later.
 
@@ -103,7 +105,7 @@ Train several models on windows that end at different times before a fixed test 
 
 Data four weeks old gives a loss $0.020/0.400 = 5\%$ worse than current data. One week old gives $0.004/0.400 = 1\%$ worse. If a 1% loss improvement is worth more than the cost of weekly retraining, retrain weekly. Repeat the experiment with gaps of hours or days if you think daily updates might pay off.
 
-These are made-up numbers, but the method is the one Huyen recommends. A well-known real example is Facebook's 2014 ad click paper (He et al.), which found that prediction quality dropped measurably when the model's training data was even a day or a week older, and argued for frequent retraining.
+These are made-up numbers, but the method is the one Huyen recommends. A well-known real example is Facebook's 2014 ad click paper (He et al.), which found that prediction quality dropped steadily as the gap between training and test data grew, and that training daily rather than weekly cut normalized entropy by about 1%. It concluded that daily retraining was worth it.
 
 ### 6.2 Model iteration vs. data iteration
 
@@ -150,7 +152,7 @@ For ranking and recommendation, there is a more sensitive method. Instead of sho
 
 A naive mix gives an advantage to whichever model gets the top slot, since top positions get more clicks. **Team-draft interleaving** fixes this: like picking teams in a schoolyard, the two models take turns adding their best remaining item, with a coin flip deciding who goes first each round.
 
-Netflix reported that interleaving finds the better ranking algorithm with far fewer users than an A/B test, by about two orders of magnitude in their experiments (Parks et al., 2017). The trade-off is that interleaving measures *preference* between two rankers. It does not measure what each model would do to engagement over a whole session, so a final A/B test is still useful.
+Netflix reported that interleaving finds the better ranking algorithm with far fewer users than an A/B test: in their simulations it needed more than 100× fewer users than their most sensitive A/B metric to reach 95% power ([Parks et al., 2017](https://netflixtechblog.com/interleaving-in-online-experiments-at-netflix-a04ee392ec55)). The trade-off is that interleaving measures *preference* between two rankers. It does not measure what each model would do to engagement over a whole session, so a final A/B test is still useful.
 
 ### 7.5 Bandits
 

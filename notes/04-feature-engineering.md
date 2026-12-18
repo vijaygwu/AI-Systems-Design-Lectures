@@ -5,7 +5,7 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the common feature engineering operations: handling missing values, scaling and power transforms, discretization, encoding categorical data, feature crosses, embeddings and positional encodings, and time-series windows. They then turn to data leakage, the most common way that feature work goes wrong, and close with how to judge whether a feature is worth keeping. Read Chapter 5 of Chip Huyen's *Designing Machine Learning Systems* alongside them.
 
@@ -253,7 +253,7 @@ The deck's practical advice: use standard packages. If a transform you need is n
 - **Feature-engine** offers scikit-learn-compatible transformers for imputation, encoding, discretization, outlier handling and datetime features. Examples from the deck include `AddMissingIndicator`, `DropMissingData`, `DatetimeFeatures`, `DatetimeSubtraction` and `RareLabelEncoder`, which groups infrequent categories into one "rare" label.
 - **Featuretools** automates the generation of features from related tables.
 
-The deck closes with two example pipelines, for COVID-19 diagnosis and for stock prediction with MACD (the gap between a short and a long rolling average of price).
+The deck closes with two example pipelines, for COVID-19 diagnosis and for stock prediction with MACD (the gap between a short and a long exponential moving average of price, usually 12 and 26 periods).
 
 > [!TIP]
 > A checklist to run before training:

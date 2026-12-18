@@ -5,9 +5,11 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the second week. We start with the gap between what a business wants and what a data scientist measures, then list the requirements a production ML system must meet. Next we look at how to frame a problem as an ML task and how to choose and combine objective functions. We then weigh the "algorithms versus data" debate, and finish with the basics of data engineering: where data comes from, how it is stored, and how it is modeled. Read Chapter 2 of Huyen's *Designing Machine Learning Systems* alongside these notes, plus the first half of Chapter 3 (data sources, formats and models).
+
+The notebook [`02-objectives-and-framing.ipynb`](../notebooks/02-objectives-and-framing.ipynb) goes with this lecture. It frames one problem as regression and as classification, compares multiclass with pair scoring when a new class appears, and sweeps the weight between two decoupled objectives.
 
 ## 1 Business Objectives and ML Objectives
 
@@ -203,7 +205,7 @@ Over the past decade, ML success has depended heavily on training data. Peter No
 
 The deck sets out two camps.
 
-**Mind over data.** Judea Pearl, known for causal inference and Bayesian networks, has written that "data is profoundly dumb", and has predicted that purely data-driven approaches will fade within a few years. Christopher Manning of Stanford has argued that huge compute and data with a simple learning algorithm produce poor learners, and that built-in structure lets systems learn more from less data.
+**Mind over data.** Judea Pearl, known for causal inference and Bayesian networks, has written that "data is profoundly dumb", and predicted in a 2020 tweet that ML researchers who keep to the current data-centric paradigm will find themselves outdated within three to five years. Christopher Manning of Stanford has argued that huge compute and data with a simple learning algorithm produce poor learners, and that built-in structure lets systems learn more from less data.
 
 **Data over mind.** Richard Sutton, a founder of modern reinforcement learning, argued in his 2019 essay "The Bitter Lesson" that over 70 years of AI research, general methods that make use of more computation have won, by a large margin, over methods built on human knowledge of a domain. Norvig's quote fits here too.
 
@@ -213,9 +215,9 @@ The deck shows a pyramid image that we do not reproduce. The idea, which Huyen c
 
 ### 6.3 Scale of data
 
-Datasets have grown fast. The One Billion Word Benchmark for language modeling (2013) had about 0.8 billion tokens. GPT-2 (2019) was trained on a dataset of about 10 billion tokens. GPT-3's (2020) dataset held about 500 billion tokens, but Brown et al. (2020) report that the model was trained on 300 billion tokens, sampled from that dataset with some sources weighted more than others. (The original classroom slide gave the dataset size as if it were the training size; the deck here is corrected.)
+Datasets have grown fast. The One Billion Word Benchmark for language modeling (2013) had about 0.8 billion tokens. GPT-2 (2019) was trained on about 40 GB of web text, roughly 10 billion tokens by Huyen's estimate (OpenAI did not report a token count). GPT-3's (2020) dataset held about 500 billion tokens, but Brown et al. (2020) report that the model was trained on 300 billion tokens, sampled from that dataset with some sources weighted more than others. (The original classroom slide gave the dataset size as if it were the training size; the deck here is corrected.)
 
-The deck's charts from a 2023 TIME article show growth in compute, data and algorithmic efficiency, with a forecast that high-quality language data could run out around 2026. Read them as a 2023 snapshot.
+The deck's charts from a 2023 TIME article show growth in compute, data and algorithmic efficiency, with Epoch AI's forecast that high-quality language data could run out by 2026. Read them as a 2023 snapshot: Epoch's 2024 update estimates that the stock of public human-written text will be used up between 2026 and 2032 ([Villalobos et al. 2024](https://arxiv.org/abs/2211.04325)).
 
 ### 6.4 A caveat
 
@@ -314,4 +316,4 @@ A **graph** has **nodes** and **edges** (relationships). Document databases put 
 - Brown, T. B., et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33* (NeurIPS 2020). [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
 - Sutton, R. (2019). The bitter lesson. Essay, March 13, 2019.
 - Chelba, C., Mikolov, T., Schuster, M., Ge, Q., Brants, T., Koehn, P., & Robinson, T. (2013). One billion word benchmark for measuring progress in statistical language modeling. [arXiv:1312.3005](https://arxiv.org/abs/1312.3005)
-- Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O'Reilly. Chapters 2 and 3 cover data models and storage formats in depth.
+- Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O'Reilly. Chapters 2 to 4 cover data models, storage engines and encoding formats in depth.

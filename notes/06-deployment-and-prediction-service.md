@@ -5,7 +5,7 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover what it takes to move a model from a notebook to users. They start with four common myths about deployment, then compare batch and online prediction, explain why training and serving pipelines drift apart, and work through the four main ways to compress a model. They end with the choice between cloud and edge, how models are compiled for different hardware, and running models in a browser. Read Chapter 7 of Chip Huyen's *Designing Machine Learning Systems* alongside them.
 
@@ -31,7 +31,7 @@ Software degrades over time ("bit rot") as its environment changes. ML models ha
 
 ### 2.3 "You won't need to update your models much"
 
-Because models decay, you want to update them often. DevOps practice shows what is possible: in 2015, Etsy deployed about 50 times a day, Netflix thousands of times a day, and Amazon roughly every 11 seconds. Many ML teams still update monthly or quarterly. Leaders move faster: around 2020, Weibo updated some recommendation models every 10 minutes, and Alibaba and ByteDance iterated at similar speeds. The goal is to deploy model updates as quickly as you safely can.
+Because models decay, you want to update them often. DevOps practice shows what is possible: in 2015, Etsy deployed about 50 times a day, Netflix thousands of times a day, and Amazon about every 11.7 seconds. Many ML teams still update monthly or quarterly. Leaders move faster: around 2020, Weibo updated some recommendation models every 10 minutes, and Alibaba and ByteDance iterated at similar speeds. The goal is to deploy model updates as quickly as you safely can.
 
 ### 2.4 "Most ML engineers don't need to worry about scale"
 
@@ -122,7 +122,7 @@ In **knowledge distillation**, a small **student** model is trained to imitate a
 
 **DistilBERT** (Sanh et al., 2019) is the best-known example. It is 40% smaller than BERT and 60% faster at inference, and it keeps 97% of BERT's language-understanding performance on the GLUE benchmark.
 
-Distillation works across architectures; a transformer teacher could in principle train a random-forest student. With a pretrained teacher available, the student needs less data and training. But distillation is less used in production than the other methods, for three reasons. If no teacher exists, you must train one first, which costs more data and time than training the small model alone. Results are sensitive to the task and the choice of architectures.
+Distillation works across architectures; a transformer teacher could in principle train a random-forest student. With a pretrained teacher available, the student needs less data and training. But distillation is less used in production than the other methods, for two reasons. If no teacher exists, you must train one first, which costs more data and time than training the small model alone. Results are sensitive to the task and the choice of architectures.
 
 ### 5.4 Pruning
 
