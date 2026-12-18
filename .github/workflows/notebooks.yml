@@ -1,0 +1,47 @@
+name: Notebooks
+
+# Re-run every notebook from a clean kernel to make sure each one still
+# runs from start to finish. Saved outputs in the repo are not changed.
+on:
+  push:
+    branches: [main]
+    paths: ["notebooks/**", "requirements.txt", ".github/workflows/notebooks.yml"]
+  pull_request:
+    paths: ["notebooks/**", "requirements.txt", ".github/workflows/notebooks.yml"]
+  schedule:
+    - cron: "0 6 1 * *"   # monthly, to catch breakage from package updates
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        notebook:
+          - 03-sampling-and-class-imbalance
+          - 04-data-leakage
+          - 05-baselines-calibration-and-slices
+          - 06-model-compression
+          - 07-detecting-distribution-shift
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install packages
+        run: |
+          pip install -r requirements.txt
+      - name: Run ${{ matrix.notebook }}
+        env:
+          MPLBACKEND: Agg
+        run: |
+          jupyter nbconvert --to notebook --execute \
+            --ExecutePreprocessor.timeout=600 \
+            --output-dir "$RUNNER_TEMP" \
+            "notebooks/${{ matrix.notebook }}.ipynb"
