@@ -5,9 +5,11 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the parts of an ML system that are about people: the users who see its predictions, the teams that build it, the people whose data it uses, and the laws that govern it. The first half follows Chapter 11 of Huyen, *Designing Machine Learning Systems*, "The Human Side of Machine Learning," which you should read alongside these notes. The second half draws on Iansiti and Lakhani, *Competing in the Age of AI* (2020), and on policy documents. The slides date from about 2023 and AI regulation has changed since; Sections 9 and 10 correct the dated material, but check the current texts before relying on any legal detail. Section 12 adds a short treatment of evaluating and aligning LLM-based systems.
+
+The notebook [`10-fairness-metrics.ipynb`](../notebooks/10-fairness-metrics.ipynb) goes with this lecture. It shows a proxy feature defeating fairness through unawareness, computes group fairness metrics, demonstrates the calibration trade-off, and tests per-group thresholds.
 
 ## 1 ML Systems and User Experience
 
@@ -115,6 +117,7 @@ In October 2022, the White House Office of Science and Technology Policy (OSTP) 
 - **EO 13960** (December 2020) set nine principles for federal agencies' non-defense AI use: lawful and respectful of the nation's values; purposeful and performance-driven; accurate, reliable and effective; safe, secure and resilient; understandable; responsible and traceable; regularly monitored; transparent; and accountable. Check its current status before citing it.
 - **EO 14110** (October 2023), on safe, secure and trustworthy AI, came after the slides. It was **revoked on January 20, 2025**.
 - **EO 14179** (January 23, 2025), "Removing Barriers to American Leadership in Artificial Intelligence," replaced it.
+- **EO 14365** (December 11, 2025), "Ensuring a National Policy Framework for Artificial Intelligence," followed the July 2025 *America's AI Action Plan*. It directs federal agencies to challenge state AI laws the administration sees as burdensome and to prepare legislation that would preempt them; an executive order does not by itself override state law ([Federal Register](https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence)).
 
 ### 9.3 NIST and agency actions
 
@@ -141,15 +144,15 @@ The deck lists autonomous vehicles as high-risk. In the adopted Act, vehicles fo
 - **Most other obligations:** up to €15 million or 3%.
 - **Incorrect, incomplete or misleading information** to authorities: up to €7.5 million or 1%.
 
-For small and medium-sized enterprises (SMEs), the cap is the **lower** of the two.
+For small and medium-sized enterprises (SMEs), the cap is the **lower** of the two; the 2026 Digital Omnibus (below) extends this to small mid-cap companies.
 
 *Worked example.* A company with €2 billion turnover deploys a prohibited system: 7% is €140 million, above €35 million, so the cap is €140 million. An SME with €20 million turnover faces the lower of €35 million and $0.07 \times 20 = 1.4$ million, so €1.4 million.
 
-**Timeline.** Obligations phase in from 2025 to 2027: prohibitions from February 2025, general-purpose AI model rules from August 2025, most other obligations from August 2026, and high-risk rules for AI in regulated products from August 2027. The EU has proposed amendments (the "Digital Omnibus") that would change some dates and requirements, so check the current consolidated text.
+**Timeline.** As adopted in 2024, obligations phased in from 2025 to 2027: prohibitions from February 2025, general-purpose AI model rules from August 2025, most other obligations from August 2026, and high-risk rules for AI in regulated products from August 2027. The **Digital Omnibus on AI**, Regulation (EU) 2026/1744, in force since 27 July 2026, moved the high-risk dates back: stand-alone high-risk systems (Annex III, such as hiring and credit scoring) from 2 December 2027, and AI in regulated products (Annex I) from 2 August 2028. It also added bans on AI systems that generate non-consensual intimate images or child sexual abuse material, applying from 2 December 2026, and softened the AI-literacy duty to one of taking measures to support it ([summary and text](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/)). Check the current consolidated text.
 
 ## 11 China
 
-The deck calls China's approach **vertical and iterative**: targeted rules for specific technologies, revised often, rather than one umbrella law. Examples are rules on recommendation algorithms, which created an **algorithm registry**; rules on "deep synthesis" (deepfakes); and 2023 interim measures for generative AI, which require providers to work toward the "truth, accuracy, objectivity, and diversity" of training data. The contrast with the EU's horizontal Act is the useful point. China has added rules since.
+The deck calls China's approach **vertical and iterative**: targeted rules for specific technologies, revised often, rather than one umbrella law. Examples are rules on recommendation algorithms, which created an **algorithm registry**; rules on "deep synthesis" (deepfakes); and 2023 interim measures for generative AI, which require providers to work toward the "truth, accuracy, objectivity, and diversity" of training data. The contrast with the EU's horizontal Act is the useful point. China has added rules since, such as mandatory labeling of AI-generated content from September 1, 2025.
 
 ## 12 Evaluating and Aligning LLM-Based Systems
 
@@ -181,7 +184,7 @@ Chain-of-thought reasoning can make the judgments easier to inspect. The result 
 2. Separate production teams add coordination and blame costs; end-to-end ownership works when a platform hides the infrastructure.
 3. Aggregation is not anonymization. Prefer opt-in. Publish model cards with results broken down by group.
 4. Threats span poisoning, the data pipeline and serving; defenses include versioning, provenance, drift detection and explanation.
-5. US federal policy changed in January 2025; the Blueprint's principles remain a non-binding checklist. The EU AI Act has four tiers and fines up to €35 million or 7% of turnover, phasing in from 2025 to 2027.
+5. US federal policy changed in January 2025; the Blueprint's principles remain a non-binding checklist. The EU AI Act has four tiers and fines up to €35 million or 7% of turnover, phasing in from 2025 to 2028 after the 2026 Digital Omnibus.
 6. LLM systems can be tested for discrimination with generated, demographically varied prompts, and aligned to written principles with critique, revision and RLAIF.
 
 ## Further reading

@@ -5,7 +5,7 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover what happens to a model after it ships. We sort production failures into software failures and ML-specific failures, look at edge cases and degenerate feedback loops, define the three classic kinds of distribution shift, and work through how to detect them with statistics. The second half covers monitoring and observability, and the lecture ends with data poisoning. Read Chapter 8 of Huyen, *Designing Machine Learning Systems*, alongside these notes.
 
@@ -26,7 +26,7 @@ A **failure** happens when the system breaks one or more of our expectations. Tr
 - **Hardware failure.** A CPU overheats; a GPU misbehaves.
 - **Downtime or crashing.** A server or hosted service you depend on goes down.
 
-Papasian and Underwood (2020) reviewed 96 ML pipeline failures at Google over 15 years. **60 of the 96 were not ML-specific.** Most came from distributed systems (the workflow scheduler or orchestrator) or the data pipeline (bad joins, wrong data structures). The deck predicts that as tooling matures, plain software failures will shrink as a share and ML-specific failures will grow.
+Papasian and Underwood (2020) reviewed 96 failures of one large ML pipeline at Google over nearly 15 years ([OpML '20](https://www.usenix.org/conference/opml20/presentation/papasian)). **60 of the 96 were not ML-specific.** Most came from distributed systems (the workflow scheduler or orchestrator) or the data pipeline (bad joins, wrong data structures). The deck predicts that as tooling matures, plain software failures will shrink as a share and ML-specific failures will grow.
 
 ### 2.2 ML-specific failures
 

@@ -5,9 +5,11 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover the infrastructure underneath an ML system: where data lives and computation runs, how engineers write and ship code, how workloads are scheduled, and the shared platform tools (model stores, feature stores) that teams build or buy. Several code samples on the slides contain errors; the notes show corrected versions and say what changed. Read Chapter 10 of Huyen, *Designing Machine Learning Systems*, alongside these notes.
+
+The notebook [`09-pipelines-and-infrastructure.ipynb`](../notebooks/09-pipelines-and-infrastructure.ipynb) goes with this lecture. It builds a small DAG runner with caching and retries, finds the cost-optimal checkpoint interval for spot instances, and models batch size against GPU utilization.
 
 ## 1 Why Infrastructure Matters
 
@@ -126,7 +128,7 @@ An **orchestrator** handles *where* jobs run. It provisions machines, places wor
 #SBATCH --cpus-per-task=4      # CPU cores per task
 ```
 
-`--time` is the job's maximum run time, after which SLURM stops it. (The original classroom slide's comment said it was "when to start the job", an error copied from the textbook; the deck here is corrected.) To ask for a start time, SLURM uses `--begin`. This job requests $4 \times 4096 = 16{,}384$ MB, or 16 GB, of memory in total.
+`--time` is the job's maximum run time, after which SLURM stops it. (The original classroom slide's comment said it was "when to start the job"; the deck here is corrected.) To ask for a start time, SLURM uses `--begin`. This job requests $4 \times 4096 = 16{,}384$ MB, or 16 GB, of memory in total.
 
 ## 5 Data Science Workflow Management
 
@@ -161,12 +163,12 @@ t1 >> t3
 t3 >> t4
 ```
 
-`t1` runs first; `t2` and `t3` both wait for it; `t4` waits for `t3`. Newer Airflow versions rename `schedule_interval` to `schedule`.
+`t1` runs first; `t2` and `t3` both wait for it; `t4` waits for `t3`. Airflow 2.4 renamed `schedule_interval` to `schedule`, and Airflow 3.0 (April 2025) removed the old name, so on current Airflow write `schedule=timedelta(minutes=10)`.
 
 The deck, following Huyen, lists three drawbacks: Airflow is **monolithic** (the whole workflow in one container), **not parameterized** (you cannot pass parameters into a workflow), and **static** (the DAG cannot create steps at run time).
 
 > [!NOTE]
-> **This comparison is dated.** It describes Airflow 1.x as of about 2021–2022. Airflow 2.x supports DAG-level `params` and run-time configuration, and Airflow 2.3 (2022) added **dynamic task mapping**, which creates tasks at run time from upstream results. Operators such as `DockerOperator` and `KubernetesPodOperator` let each task run in its own container. Check current documentation before choosing a tool.
+> **This comparison is dated.** It reflects Airflow as of about 2021–2022, before the features below. Airflow 2.x supports DAG-level `params` and run-time configuration, and Airflow 2.3 (2022) added **dynamic task mapping**, which creates tasks at run time from upstream results. Operators such as `DockerOperator` and `KubernetesPodOperator` let each task run in its own container. Check current documentation before choosing a tool.
 
 ### 5.2 Argo
 
@@ -217,7 +219,7 @@ The outer list under `steps` runs in sequence; items in an inner list run in par
 
 **Kubeflow** and **Metaflow** aim to hide the infrastructure. You write and debug a workflow on your laptop, then run the same code in production. Kubeflow is more widely adopted and tightly tied to Kubernetes. The deck, following Huyen, judges Metaflow simpler and more productive. Metaflow came from Netflix.
 
-In Metaflow, decorators describe each step's needs. `@conda` (or the newer `@pypi`) declares packages, and Metaflow builds the environment for that step; `@batch` or `@kubernetes` sends the step to the cloud with the stated resources. The deck's example ensembles two models, A trained locally and B on AWS with GPUs. It has several bugs: the `end` step is missing `@step`; the `ensemble` step builds a generator with `for input in inputs` but never uses `input` and reads `inputs.fitA` and `inputs.fitB` directly; a generator cannot be saved as a Metaflow artifact; `self.data` is not automatically available inside a join step; and NumPy 0.9.8 does not exist. A corrected version:
+In Metaflow, decorators describe each step's needs. `@conda` (or the newer `@pypi`) declares packages, and Metaflow builds the environment for that step; `@batch` or `@kubernetes` sends the step to the cloud with the stated resources. The deck's example ensembles two models, A trained locally and B on AWS with GPUs. It has several bugs: the `end` step is missing `@step`; the `ensemble` step builds a generator with `for input in inputs` but never uses `input` and reads `inputs.fitA` and `inputs.fitB` directly; a generator cannot be saved as a Metaflow artifact; `self.data` is not automatically available inside a join step; and NumPy 0.9.8 is a pre-1.0 release from 2006, far too old to install alongside any modern Python or scikit-learn. A corrected version:
 
 ```python
 from metaflow import FlowSpec, step, conda, batch
@@ -260,7 +262,7 @@ if __name__ == "__main__":
     RecSysFlow()
 ```
 
-What changed: `@step` added to `end`; the generator replaced by a list over `inputs` and a plain average; `merge_artifacts` added so the join step can see `self.data`; NumPy pinned to a real version; and the `@batch` comment fixed, since `memory` is the task's total memory in MB, not memory per GPU. Run it with `python recsys.py --environment=conda run`. `load_data` and `fit` stand in for your own code.
+What changed: `@step` added to `end`; the generator replaced by a list over `inputs` and a plain average; `merge_artifacts` added so the join step can see `self.data`; NumPy pinned to a usable version; and the `@batch` comment fixed, since `memory` is the task's total memory in MB, not memory per GPU. Run it with `python recsys.py --environment=conda run`. `load_data` and `fit` stand in for your own code.
 
 ### 5.4 Choosing
 
@@ -307,7 +309,7 @@ At one extreme, a company outsources all its ML to vendors. At the other, it bui
 - **Competitive advantage.** Stefan Krawczyk (formerly of Stitch Fix) suggests asking what the company wants to be very good at. Build what sets you apart; buy the rest. A tech company may build more; a bank or retailer may buy more.
 - **Tool maturity.** If no mature tool exists, early adopters build their own. Later, vendors struggle to sell into companies that already have in-house systems, and a startup that copies a big tech company's custom infrastructure may face **integration hell** when it tries to connect it to standard tools.
 
-Building is not always cheaper. *Illustrative numbers:* a vendor charges USD 200,000 a year. Building takes two engineers six months, about USD 200,000 at a loaded cost of USD 200,000 per engineer-year, and then half an engineer to maintain, USD 100,000 a year. Over three years, buying costs USD 600,000 and building costs $200{,}000 + 3 \times 100{,}000 = 500{,}000$ dollars. Building looks slightly cheaper, but this ignores the year of delay before the in-house tool is ready, the features the vendor will add, and what those engineers could have built instead. A common pattern is to start by buying and build only to fill gaps, for example core managed services such as SageMaker and BigQuery, open-source pieces such as Feast, Airflow and Metaflow, and custom code for what is missing.
+Building is not always cheaper. *Illustrative numbers:* a vendor charges USD 200,000 a year. Building takes two engineers six months, about USD 200,000 at a loaded cost of USD 200,000 per engineer-year, and then half an engineer to maintain, USD 100,000 a year. Over three years, buying costs USD 600,000 and building costs $200{,}000 + 3 \times 100{,}000 = 500{,}000$ dollars. Building looks slightly cheaper, but this ignores the six months of delay before the in-house tool is ready, the features the vendor will add, and what those engineers could have built instead. A common pattern is to start by buying and build only to fill gaps, for example core managed services such as SageMaker and BigQuery, open-source pieces such as Feast, Airflow and Metaflow, and custom code for what is missing.
 
 ## 8 Summary
 

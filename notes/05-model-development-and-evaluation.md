@@ -5,7 +5,7 @@
 Dr. Vijay Raghavan
 
 > [!WARNING]
-> Draft notes written from the lecture slides. Not yet reviewed by the instructor.
+> Draft notes written from the lecture slides. Fact-checked against sources in December 2026; not yet reviewed by the instructor.
 
 These notes cover how to pick a model, how ensembles work, why experiment tracking matters, how training scales across many machines, what AutoML can and cannot do, and how to evaluate a model offline, before deployment, in ways that go beyond a single accuracy number. Read Chapter 6 of Chip Huyen's *Designing Machine Learning Systems* alongside them. Two papers support the distributed-training section: Chen et al. (2016) on gradient checkpointing and Li et al. (2020) on PyTorch's distributed data parallel training.
 
@@ -54,7 +54,7 @@ Bagging mainly reduces **variance**, so it helps most with *unstable* learners w
 
 **Boosting** trains learners in sequence. Each new learner focuses on the examples that earlier learners got wrong, by re-weighting those examples (as in AdaBoost) or by fitting the remaining error (as in gradient boosting). The final model is a weighted combination, with more accurate learners getting more weight. Boosting mainly reduces **bias**.
 
-**Gradient boosting machines** (GBMs) fit each new tree to the gradient of a differentiable loss. **XGBoost** and **LightGBM** are fast, widely used implementations.
+**Gradient boosting machines** (GBMs) fit each new tree to the negative gradient of a differentiable loss. **XGBoost** and **LightGBM** are fast, widely used implementations.
 
 ### 3.4 Stacking
 
@@ -164,7 +164,7 @@ A model to detect COVID-19 from coughs is trained on clean hospital recordings, 
 
 ### 9.2 Invariance tests
 
-Some inputs should not change the output: a loan decision should not depend on race. An **invariance test** changes only the sensitive attribute and checks that the prediction stays the same. The deck cites a UC Berkeley study (Bartlett et al., 2019) estimating that 1.3 million creditworthy Black and Latino applicants were rejected for mortgages between 2008 and 2015. Removing sensitive attributes from training data is a start but not a full fix: zip code, name or school can act as **proxies** that carry the same information.
+Some inputs should not change the output: a loan decision should not depend on race. An **invariance test** changes only the sensitive attribute and checks that the prediction stays the same. The deck cites a UC Berkeley study (Bartlett et al., 2019) whose 2018 summary reported that lenders rejected 1.3 million creditworthy Black and Latino mortgage applicants between 2008 and 2015; the working paper gives a range of 0.74 to 1.3 million minority applications rejected because of discrimination in 2009–2015 ([NBER w25943](https://www.nber.org/papers/w25943)). Removing sensitive attributes from training data is a start but not a full fix: zip code, name or school can act as **proxies** that carry the same information.
 
 ### 9.3 Directional expectation tests
 
